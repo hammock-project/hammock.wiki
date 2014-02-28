@@ -10,3 +10,6 @@ Basically, this is a high level doc on my process for release, build and testing
 
 Versions are based on a three point semantic version.  Every release should be considered production ready, with a major version representing concrete workable code, minor versions representing little bits of changes mid release and a minor version change being a bug fix or alpha type code.  Changes within alpha releases may change between builds.
 
+## List of Releases
+
+[hammock-core-0.0.1](http://search.maven.org/#artifactdetails%7Cws.ament.hammock%7Chammock-core%7C0.0.1%7Cjar)

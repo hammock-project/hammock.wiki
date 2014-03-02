@@ -5,3 +5,5 @@ Welcome to the hammock wiki!
 [[Deploying Application Resources and Providers|CreatingApplicationResources]]
 
 [[Deploying a Management interface|CreatingManagementResources]]
+
+[[Including in your application|IncludingInProject]]

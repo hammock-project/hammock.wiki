@@ -4,7 +4,7 @@ Welcome to the hammock wiki!
 
 [[Information on Release Process|AgileForOpenSource]]
 
-[[Including in your application|IncludingInProject]]
+[[Including in your application|LayingInYourFirstHammock]]
 
 ## Releases
 

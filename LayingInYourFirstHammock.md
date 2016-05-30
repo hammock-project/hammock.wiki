@@ -35,40 +35,40 @@ I'll be honest, I could write a custom maven or gradle plugin to do packaging, b
 The best way to package your app, if you're using maven, is to leverage the shade plugin to build an uber-jar.  The configuration is pretty straight forward:
 
 ```
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-shade-plugin</artifactId>
-                <version>2.4.3</version>
-                <executions>
-                    <execution>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>shade</goal>
-                        </goals>
-                        <configuration>
-                            <shadedArtifactAttached>true</shadedArtifactAttached>
-                            <shadedClassifierName>hammock</shadedClassifierName>
-                            <!-- this section should come out when #4 is fixed -->
-                            <artifactSet>
-                                <excludes>
-                                    <exclude>org.jboss.arquillian.core:*</exclude>
-                                    <exclude>org.jboss.arquillian.container:*</exclude>
-                                    <exclude>org.jboss.arquillian.junit:*</exclude>
-                                    <exclude>org.jboss.arquillian.test:*</exclude>
-                                    <exclude>org.jboss.shrinkwrap:*</exclude>
-                                    <exclude>org.jboss.shrinkwrap.descriptors:*</exclude>
-                                </excludes>
-                            </artifactSet>
-                            <transformers>
-                                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
-                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>ws.ament.hammock.Bootstrap</mainClass>
-                                </transformer>
-                            </transformers>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-shade-plugin</artifactId>
+    <version>2.4.3</version>
+    <executions>
+        <execution>
+            <phase>package</phase>
+            <goals>
+                <goal>shade</goal>
+            </goals>
+            <configuration>
+                <shadedArtifactAttached>true</shadedArtifactAttached>
+                <shadedClassifierName>hammock</shadedClassifierName>
+                <!-- this section should come out when #4 is fixed -->
+                <artifactSet>
+                    <excludes>
+                        <exclude>org.jboss.arquillian.core:*</exclude>
+                        <exclude>org.jboss.arquillian.container:*</exclude>
+                        <exclude>org.jboss.arquillian.junit:*</exclude>
+                        <exclude>org.jboss.arquillian.test:*</exclude>
+                        <exclude>org.jboss.shrinkwrap:*</exclude>
+                        <exclude>org.jboss.shrinkwrap.descriptors:*</exclude>
+                    </excludes>
+                </artifactSet>
+                <transformers>
+                    <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                    <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                        <mainClass>ws.ament.hammock.Bootstrap</mainClass>
+                    </transformer>
+                </transformers>
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
 ```
 
 You'll now have an executable JAR file, just run `java -jar target/yourapp-hammock.jar`

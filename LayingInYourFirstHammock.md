@@ -73,4 +73,4 @@ The best way to package your app, if you're using maven, is to leverage the shad
 
 You'll now have an executable JAR file, just run `java -jar target/yourapp-hammock.jar`
 
-Next, [ConfiguringYourApp]
+Next, [[Configure your application|ConfiguringYourApp]]

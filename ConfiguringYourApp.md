@@ -18,3 +18,5 @@ On your classpath, you can add a `META-INF/apache-deltaspike.properties`  which 
 You can implement any number of custom config sources for your application.  One easy way, if you're pointing to a local file, is to extend from `PropertiesConfigSource` and point to your configuration file, either on the classpath or on the file system.
 
 You can also register the `CLIPropertySource` with your own `Properties` instance.  Full Details available at https://deltaspike.apache.org/documentation/core.html#DeltaSpikeConfiguration
+
+Looking for more? There are [more modules available](https://github.com/hammock-project/hammock/wiki/Modules)

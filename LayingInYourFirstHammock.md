@@ -1,19 +1,14 @@
 # Referencing
 
-Hammock is made available through Maven Central.  You can add it to your project as a dependency:
+Hammock is made available through Maven Central.  You can add it to your project as a dependency, the easiest way is to start from the [Microprofile](http://microprofile.io/) distribution:
 
     <dependency>
         <groupId>ws.ament.hammock</groupId>
-        <artifactId>web-undertow</artifactId>
-        <version>0.0.3</version>
-    </dependency>
-    <dependency>
-        <groupId>ws.ament.hammock</groupId>
-        <artifactId>rest-resteasy</artifactId>
-        <version>0.0.3</version>
+        <artifactId>dist-microprofile</artifactId>
+        <version>0.1.0</version>
     </dependency>
 
-This will give you a basic application structure that will include the necessary dependencies to run Hammock.  If at this point, you just run the main class `ws.ament.hammock.Bootstrap` you'll get a running container.  Now this won't do a whole lot, so let's add our first REST endpoint.
+This will give you a basic application structure that will include the necessary dependencies to run Hammock - a Servlet Container ([Undertow](http://undertow.io/)), a JAX-RS runtime ([Apache CXF](http://cxf.apache.org/)), a JSON-B library ([Apache Johnzon](http://johnzon.apache.org/)) and a CDI runtime ([Weld](http://weld.cdi-spec.org)).  If at this point, you just run the main class `ws.ament.hammock.Bootstrap` you'll get a running container.  Now this won't do a whole lot, so let's add our first REST endpoint.
 
 ```
 @Path("/hello")
@@ -48,21 +43,14 @@ The best way to package your app, if you're using maven, is to leverage the shad
             <configuration>
                 <shadedArtifactAttached>true</shadedArtifactAttached>
                 <shadedClassifierName>hammock</shadedClassifierName>
-                <!-- this section should come out when #4 is fixed -->
-                <artifactSet>
-                    <excludes>
-                        <exclude>org.jboss.arquillian.core:*</exclude>
-                        <exclude>org.jboss.arquillian.container:*</exclude>
-                        <exclude>org.jboss.arquillian.junit:*</exclude>
-                        <exclude>org.jboss.arquillian.test:*</exclude>
-                        <exclude>org.jboss.shrinkwrap:*</exclude>
-                        <exclude>org.jboss.shrinkwrap.descriptors:*</exclude>
-                    </excludes>
-                </artifactSet>
                 <transformers>
                     <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
                     <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                         <mainClass>ws.ament.hammock.Bootstrap</mainClass>
+                    </transformer>
+                    <!-- this next block only needed for CXF -->
+                    <transformer implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
+                        <resource>META-INF/cxf/bus-extensions.txt</resource>
                     </transformer>
                 </transformers>
             </configuration>

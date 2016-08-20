@@ -18,12 +18,12 @@ JAX-RS runtimes depend on having a servlet container available.  If none are on 
 
 ### Security SPI
 
-A very simple Security SPI is available.  Assuming you plugin in some basic identity information, it can do role checks, logged in checks for you.  This is designed to be extended and used to access other frameworks, e.g. Shiro or Keycloak.
+A very simple Security SPI is available as `ws.ament.hammock:security-spi`.  Assuming you plugin in some basic identity information, it can do role checks, logged in checks for you.  This is designed to be extended and used to access other frameworks, e.g. Shiro or Keycloak.
 
 ### CXF Shaded Utility
 
-CXF has some weird packaging requirements.  To avoid it, I created a utility JAR that shades together CXF to avoid extra runtime configuration.  This shading is covered in [packaging](https://github.com/hammock-project/hammock/wiki/LayingInYourFirstHammock#packaging-your-app), but this JAR acts a convenience if you don't want to have to configure this in your application.
+CXF has some weird packaging requirements.  To avoid it, I created a utility JAR that shades together CXF to avoid extra runtime configuration.  This shading is covered in [packaging](https://github.com/hammock-project/hammock/wiki/LayingInYourFirstHammock#packaging-your-app), but this JAR acts a convenience if you don't want to have to configure this in your application, you can leverage  `ws.ament.hammock:util-cxf-shaded`
 
 ### Microprofile Distribution
 
-The Microprofile distribution is a set of dependencies that bring in the required components to run a Microprofile based app - CDI, JAX-RS and JSON-P.  It simply wraps dependencies for Undertow, CXF and Weld for you from Hammock, in addition to the external dependency on Apache Johnzon.  
+The Microprofile distribution is a set of dependencies that bring in the required components to run a Microprofile based app - CDI, JAX-RS and JSON-P.  It simply wraps dependencies for Undertow, CXF and Weld for you from Hammock, in addition to the external dependency on Apache Johnzon.  To depend on this, add a dependency on  `ws.ament.hammock:dist-microprofile`

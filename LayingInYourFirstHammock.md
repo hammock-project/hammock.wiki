@@ -25,7 +25,7 @@ If you're not familiar with JAX-RS, it might be best to read through the [RestEa
 
 ## Packaging your app
 
-I'll be honest, I could write a custom maven or gradle plugin to do packaging, but I'd prefer to leverage what's available already.  One word of caution, there is a bug https://github.com/johnament/hammock/issues/4 open for some bad package structures.  Will be fixed soon, I promise.
+I'll be honest, I could write a custom maven or gradle plugin to do packaging, but I'd prefer to leverage what's available already.
 
 The best way to package your app, if you're using maven, is to leverage the shade plugin to build an uber-jar.  The configuration is pretty straight forward:
 
@@ -59,6 +59,6 @@ The best way to package your app, if you're using maven, is to leverage the shad
 </plugin>
 ```
 
-You'll now have an executable JAR file, just run `java -jar target/yourapp-hammock.jar`
+You'll now have an executable JAR file, just run `java -jar target/yourapp-hammock.jar` and your service will be available on `http://localhost:8080/hello`
 
 Next, [[Configure your application|ConfiguringYourApp]]

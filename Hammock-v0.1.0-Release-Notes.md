@@ -9,3 +9,4 @@ With the introduction of CXF as a REST implementation (still based on JAX-RS), t
 
 I also really wanted to get a Tomcat container in this release.  However, I think I finally figured out what was happening.  I've raised [WELD-2223](https://issues.jboss.org/browse/WELD-2223) as a problem.  Hopefully get this resolved soon.
 
+To get started, visit [LayingInYourFirstHammock](https://github.com/hammock-project/hammock/wiki/LayingInYourFirstHammock)

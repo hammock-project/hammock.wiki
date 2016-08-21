@@ -19,4 +19,4 @@ You can implement any number of custom config sources for your application.  One
 
 You can also register the `CLIPropertySource` with your own `Properties` instance.  Full Details available at https://deltaspike.apache.org/documentation/core.html#DeltaSpikeConfiguration
 
-Looking for more? There are [more modules available](https://github.com/hammock-project/hammock/wiki/Modules)
+Looking for more? There are [more modules available](https://github.com/hammock-project/hammock/wiki/Modules) or [get to testing](https://github.com/hammock-project/hammock/wiki/TestingYourService)

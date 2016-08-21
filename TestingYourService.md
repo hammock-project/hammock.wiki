@@ -20,9 +20,9 @@ This will do two things for you:
 This means your archive for testing can be focused on only your needs, and can be as simple as (taken from the Microprofile canonical):
 
 ```
-    @Deployment
-    public static JavaArchive archive() {
-        return ShrinkWrap.create(JavaArchive.class).addClasses(RestApplication.class, TopCDsEndpoint.class,
-                        QLogger.class, ResourceProducer.class);
-    }
+@Deployment
+public static JavaArchive archive() {
+    return ShrinkWrap.create(JavaArchive.class).addClasses(RestApplication.class, TopCDsEndpoint.class,
+         QLogger.class, ResourceProducer.class);
+}
 ```

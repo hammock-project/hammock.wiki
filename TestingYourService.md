@@ -22,7 +22,7 @@ This means your archive for testing can be focused on only your needs, and can b
 ```
 @Deployment
 public static JavaArchive archive() {
-    return ShrinkWrap.create(JavaArchive.class).addClasses(RestApplication.class, TopCDsEndpoint.class,
-         QLogger.class, ResourceProducer.class);
+    return ShrinkWrap.create(JavaArchive.class).addClasses(RestApplication.class, 
+         TopCDsEndpoint.class, QLogger.class, ResourceProducer.class);
 }
 ```

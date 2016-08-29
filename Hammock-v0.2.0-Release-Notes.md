@@ -1,7 +1,7 @@
 # Hammock 0.2.0 is now out!
 
 Major changes:
-* Added integration for [Metrics](http://metrics.dropwizard.io/) (via [Metrics CDI](https://github.com/astefanutti/metrics-cdi), [Tomcat](https://tomcat.apache.org), and [SparkJava](http://sparkjava.com/)
+* Added integration for [Metrics](http://metrics.dropwizard.io/) (via [Metrics CDI](https://github.com/astefanutti/metrics-cdi)), [Tomcat](https://tomcat.apache.org), and [SparkJava](http://sparkjava.com/)
 * Arquillian integration, to ease testing Hammock based applications
 * Added the ability to load multiple property files, and from the command line.
 * Full list of tickets resolved can be found on [github](https://github.com/hammock-project/hammock/milestone/2?closed=1).

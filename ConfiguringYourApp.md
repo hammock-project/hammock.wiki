@@ -12,7 +12,6 @@ On your classpath, you can add a `hammock.properties`  which contains the config
 
 * `webserver.port` - the listener port - default `8080`
 * `file.dir` - the location to read static files from - default `/tmp`
-* `rest.uri` - the base URI (in the form of `/path/*`) for the REST API - default `/*`
 * `metrics.uri` - the base URI for the Metrics Admin servlet - default `/metrics/*`
 
 ## Custom Property Sources

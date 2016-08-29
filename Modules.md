@@ -8,11 +8,17 @@ Hammock core (`ws.ament.hammock:hammock-core`) is really just configuration.  Fo
 
 ## Servlet Containers
 
-There are two Servlet Containers available as of now, Undertow (`ws.ament.hammock:web-undertow`) and Jetty (`ws.ament.hammock:web-jetty`).  There is also a `ws.ament.hammock:web-spi` which handles the actual integration of the web server into the runtime.  You should only have one of these on your classpath.
+There are two Servlet Containers available as of now, Undertow (`ws.ament.hammock:web-undertow`), Jetty (`ws.ament.hammock:web-jetty`) and Apache Tomcat (`ws.ament.hammock:web-tomcat`).  There is also a `ws.ament.hammock:web-spi` which handles the actual integration of the web server into the runtime.  You should only have one of these on your classpath.
 
 ## JAX-RS Runtimes
 
 JAX-RS runtimes depend on having a servlet container available.  If none are on the path, they won't be loaded.  There are two JAX-RS runtimes available, RestEasy (`ws.ament.hammock:rest-resteasy`) and CXF (`ws.ament.hammock:rest-cxf`).  Each bring in the required transitive dependencies to operate.
+
+## Other Rest Runtimes
+
+### SparkJava
+
+Spark Java support is provided under `ws.ament.hammock:rest-spark`.  Outside of its core capabilities, Hammock adds injection support to your `SparkApplication` implementation, in addition to Weld's native capabilities around `SessionScoped` and `RequestScoped` beans.  The Spark module has been tested to work against both Undertow and Jetty, but are all designed around its servlet integration, not native main methods.
 
 ## Utilities
 
@@ -27,3 +33,11 @@ CXF has some weird packaging requirements.  To avoid it, I created a utility JAR
 ### Microprofile Distribution
 
 The Microprofile distribution is a set of dependencies that bring in the required components to run a Microprofile based app - CDI, JAX-RS and JSON-P.  It simply wraps dependencies for Undertow, CXF and Weld for you from Hammock, in addition to the external dependency on Apache Johnzon.  To depend on this, add a dependency on  `ws.ament.hammock:dist-microprofile`
+
+### Metrics
+
+Support for metrics is based on [Metrics CDI](http://github.com/astefanutti/metrics-cdi) and automatically registers the [Metrics Servlet](http://metrics.dropwizard.io/3.1.0/manual/servlets/) via the `AdminServlet`.  You can configure the URI by overriding the property `metrics.uri`, just make sure you include a `/*` in the end of the base.
+
+### Arquillian
+
+Support for Arquillian is provided as a test dependency, `ws.ament.hammock:test-arquillian`.  It expects that you export a JAR archive and will enrich it with additional dependencies from your classpath for your test code to run.  In addition, a `@ArquillianResource URI` injection point is available, with the host and port of your running webserver during tests.

@@ -4,4 +4,4 @@ The Microprofile distribution is a set of dependencies that bring in the require
 
 ## Microprofile Samples
 
-The Microprofile samples application assumes certain things - basically that its on an application server.  This isn't specified, however you can the samples using Hammock.  A fork of these samples can be found on the [Hammock GitHub Page](https://github.com/hammock-project/microprofile-samples).
+The Microprofile samples application assumes certain things - basically that its on an application server.  This isn't specified, however you can run the samples using Hammock.  A fork of these samples can be found on the [Hammock GitHub Page](https://github.com/hammock-project/microprofile-samples).

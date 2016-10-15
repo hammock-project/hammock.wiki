@@ -1,0 +1,19 @@
+# Capsules
+
+Capsule based packaging works as well.  You can add this plugin to your build
+
+```
+<plugin>
+    <groupId>com.github.chrischristo</groupId>
+    <artifactId>capsule-maven-plugin</artifactId>
+    <version>1.2.0</version>
+    <configuration>
+        <appClass>ws.ament.hammock.Bootstrap</appClass>
+    </configuration>
+</plugin>
+```
+
+And your build will now leverage Capsule instead of a shaded JAR.  Please however note that:
+
+* You shouldn't use any shaded JARs, this includes `util-cxf-shaded`
+* The package size is actually much larger with Capsule than with Maven Shaded, see also https://github.com/chrisdchristo/capsule-maven-plugin/issues/53

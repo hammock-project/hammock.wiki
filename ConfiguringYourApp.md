@@ -2,7 +2,7 @@
 
 [Apache DeltaSpike](https://deltaspike.apache.org) is a CDI utility library, featuring some configuration support.
 
-Currently, processing CLI args is not supported in Hammock.  See also https://github.com/hammock-project/hammock/issues/5, however they are available as injectable resources, see also https://docs.jboss.org/weld/reference/2.3.4.Final/en-US/html/environments.html#_cdi_se_module
+CLI arguments are also passed in to Hammock.  CLI arguments take the form of `-key=value` or `--key value`
 
 You have two ways of configuring via DeltaSpike, out of the box.  More are to come.
 

@@ -26,3 +26,32 @@ public static JavaArchive archive() {
          TopCDsEndpoint.class, QLogger.class, ResourceProducer.class);
 }
 ```
+
+## Randomized ports for testing
+
+Starting with the 0.4.0 release, an annotation has been added for tests using Arquillian, `@EnableRandomWebServerPort`.  When this is found, Hammock will launch the webserver on a random port.  You can still access the port two different ways - using Arquillian to inject the URI as a resource or injecting the property.  The annotation is added at the class level.
+
+Here's an example of using URI injection with RestAssured.
+```
+@RunWith(Arquillian.class)
+@EnableRandomWebServerPort
+public class RestTest {
+
+    @Deployment
+    public static JavaArchive createArchive() {
+        return ShrinkWrap.create(JavaArchive.class).addClasses(RestController.class, RestApp.class);
+    }
+
+    @ArquillianResource
+    private URI uri;
+
+    @Test
+    public void shouldBeAbleToRetrieveRestEndpoint() throws Exception {
+        get(uri + "/rest").then()
+                .assertThat().statusCode(200)
+                .body(is("Hello, World!"));
+    }
+}
+```
+
+Likewise, you can inject the port using `@Inject @ConfigProperty(name="webserver.port")`

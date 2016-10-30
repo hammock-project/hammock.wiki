@@ -1,0 +1,2 @@
+# CORS
+# Static Resources

@@ -1,7 +1,7 @@
 # Hammock 0.4.0 is now out!
 
 Major changes:
-* Implemented Support for Jersey (thanks to @jasondlee, @shamoh on #34)
+* Implemented Support for Jersey (thanks to @jasondlee, @shamoh on #34 )
 * A [CORS](https://github.com/hammock-project/hammock/wiki/Native-Filters#cors) filter and Configuration
 * A [Static Resource](https://github.com/hammock-project/hammock/wiki/Native-Filters#static-resources) Filter
 * Full list of tickets resolved can be found on [github](https://github.com/hammock-project/hammock/milestone/3?closed=1).

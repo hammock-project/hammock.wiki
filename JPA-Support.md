@@ -34,3 +34,23 @@ public DataSource createDataSource(DataSourceDefinitionBuilder builder) {
 ## Default Persistence unit
 
 Hammock by default creates a default persistence unit for your app, and unless you need something special its probably the right way to go.  The unit is named `__default` and it works by finding all entities defined within your application, pointing to the datasource defined by the name in `hammock.jpa.__default.datasource`.  All custom properties that are prefixed by `hammock.jpa.__default` will get added to the `EntityManagerFactory` on creation, allowing you to override additional configuration via properties.
+
+## Injection via `@PersistenceContext` and `@PersistenceUnit`
+
+Injection of `EntityManager` and `EntityManagerFactory` via `@PersitenceContext` and `@PersistenceUnit` is available as a Weld specific extension that injects these components into any CDI managed bean.  These objects can only be read from `persistence.xml` and will be mapped using the values specified in there only.  DataSource integration is not available for these injection points.
+
+## Creating custom Persistence Units
+
+Hammock allows you to dynamically register a Persistence Unit within your application.  This can be done using a `PersistenceUnitBuilder` and the underlying `PersistenceProvider` from your JPA implementation.  
+
+```java
+PersistenceUnitInfo persistenceUnitInfo = builder
+   .withClasses(yourClasses)
+   .withDataSource(dataSource)
+   .loadAllProperties("some.prefix",true)
+   .build();
+PersistenceProvider provider = this.persistenceProvider;
+EntityManagerFactory emf = provider.createContainerEntityManagerFactory(persistenceUnitInfo, emptyMap());
+```
+
+This `EntityManagerFactory` should be provided as a CDI bean.

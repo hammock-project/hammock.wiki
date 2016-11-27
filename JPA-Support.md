@@ -21,8 +21,8 @@ private String password;
 
 @Produces
 @ApplicationScoped
-@Named("test2")
-public DataSource createDataSource(DataSourceDefinitionBuilder builder) {
+@Database("test2")
+public DataSourceDefinition createDataSource(DataSourceDefinitionBuilder builder) {
    return builder.url(url)
       .user(username)
       .password(password)
@@ -55,10 +55,20 @@ PersistenceProvider provider = this.persistenceProvider;
 EntityManagerFactory emf = provider.createContainerEntityManagerFactory(persistenceUnitInfo, emptyMap());
 ```
 
-This `EntityManagerFactory` should be provided as a CDI bean.  Likewise, Hammock will automatically detect any beans registered as `PersistenceUnitInfo` to make them eligible as a `@Named EntityManager`, where the name is the `PersistenceUnit`'s name.
+This `EntityManagerFactory` should be provided as a CDI bean.  Likewise, Hammock will automatically detect any beans registered as `PersistenceUnitInfo` to make them eligible as a `@Database EntityManager`, where the value is the `PersistenceUnit`'s name.
 
 ## Flyway Integration
 
 Along with JPA support, Flyway integration is provided by Hammock.  A CDI bean will be installed when Flyway is found on the classpath and the JPA module is leveraged.  On application startup, the life cycle methods defined by `flyway.execute` will be run against the flyway instance.  By default, `migrate` is run.  The methods are executed in the order defined by this configuration.
 
 Flyway integration is purely based on configuration.  Any `flyway.*` property discovered in your configuration will be applied to the Flyway object.
+
+## Persistence Providers
+
+As of the 0.5.0 release, Hammock provides integration for three persistence providers.  These coordinates are purely for bringing in the dependency and `jpa-core`.  There is no code for any of these providers, they are all built against the JPA Specification
+
+| Group ID           | Artifact Id       | Description |
+| ------------------ | ----------------- | ----------------- |
+| `ws.ament.hammock` | `jpa-hibernate`   | JPA Support with Hibernate 5.2.4 |
+| `ws.ament.hammock` | `jpa-openjpa`     | JPA Support with Apache OpenJPA 2.4.1 (JPA 2.0 specification) |
+| `ws.ament.hammock` | `jpa-eclipselink` | JPA Support with EclipseLink 2.6.0 |

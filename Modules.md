@@ -41,3 +41,11 @@ Support for metrics is based on [Metrics CDI](http://github.com/astefanutti/metr
 ### Arquillian
 
 Support for Arquillian is provided as a test dependency, `ws.ament.hammock:test-arquillian`.  It expects that you export a JAR archive and will enrich it with additional dependencies from your classpath for your test code to run.  In addition, a `@ArquillianResource URI` injection point is available, with the host and port of your running webserver during tests.
+
+### JPA Integration
+
+JPA Integration has its own [page](https://github.com/hammock-project/hammock/wiki/JPA-Support)
+
+### Apache ActiveMQ Artemis Integration
+
+Hammock provides a custom configuration bean for Artemis' CDI client, allowing you to configure the client from any configuration source you have provided.  The artifact is `ws.ament.hammock:messaging-artemis`.  [Click here for full details of Apache ActiveMQ Artemis' Support for CDI](https://github.com/apache/activemq-artemis/blob/master/docs/user-manual/en/cdi-integration.md)

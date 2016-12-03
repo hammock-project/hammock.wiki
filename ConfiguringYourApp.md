@@ -13,6 +13,14 @@ On your classpath, you can add a `hammock.properties`  which contains the config
 * `webserver.port` - the listener port - default `8080`
 * `file.dir` - the location to read static files from - default `/tmp`
 * `metrics.uri` - the base URI for the Metrics Admin servlet - default `/metrics/*`
+* `webserver.address` - the bind address for your webserver
+* `webserver.secured.port` - the HTTPs port to listen on.  if not set, will not start an HTTPs listener
+* `webserver.keystore.path` - the location of the keystore
+* `webserver.keystore.type` - the type of keystore
+* `webserver.keystore.password` - the password of the keystore
+* `webserver.truststore.path` - the location of the trust store
+* `webserver.truststore.type` - the type of trust store
+* `webserver.truststore.password` - the password of the trust store
 
 ## Custom Property Sources
 

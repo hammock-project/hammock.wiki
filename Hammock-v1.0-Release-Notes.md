@@ -7,7 +7,7 @@ Major changes:
 * Created a new RabbitMQ module
 
 Known Issues:
-* Jetty + Jersey does not work currently, see #61
+* Jetty + Jersey does not work currently, see [#61](https://github.com/hammock-project/hammock/issues/61)
 
 ## Getting Started
 

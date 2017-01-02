@@ -26,10 +26,6 @@ Spark Java support is provided under `ws.ament.hammock:rest-spark`.  Outside of 
 
 A very simple Security SPI is available as `ws.ament.hammock:security-spi`.  Assuming you plugin in some basic identity information, it can do role checks, logged in checks for you.  This is designed to be extended and used to access other frameworks, e.g. Shiro or Keycloak.
 
-### CXF Shaded Utility
-
-CXF has some weird packaging requirements.  To avoid it, I created a utility JAR that shades together CXF to avoid extra runtime configuration.  This shading is covered in [packaging](https://github.com/hammock-project/hammock/wiki/LayingInYourFirstHammock#packaging-your-app), but this JAR acts a convenience if you don't want to have to configure this in your application, you can leverage  `ws.ament.hammock:util-cxf-shaded`
-
 ### Microprofile Distribution
 
 The Microprofile Distribution has its own [page](https://github.com/hammock-project/hammock/wiki/Microprofile)
@@ -45,6 +41,14 @@ Support for Arquillian is provided as a test dependency, `ws.ament.hammock:test-
 ### JPA Integration
 
 JPA Integration has its own [page](https://github.com/hammock-project/hammock/wiki/JPA-Support)
+
+### Flyway Integration
+
+Along with JPA support, Flyway integration is provided by Hammock.  A CDI bean will be installed when Flyway is found on the classpath and the JPA module is leveraged.  On application startup (in the `AfterBeanDiscovery` phase), the life cycle methods defined by `flyway.execute` will be run against the flyway instance.  By default, `migrate` is run.  The methods are executed in the order defined by this configuration.
+
+Flyway integration is purely based on configuration.  Any `flyway.*` property discovered in your configuration will be applied to the Flyway object.
+
+As of 1.1, Flyway integration is provided by the `util-flyway` module.  This component provides an injection target for `@Inject Flyway flyway`
 
 ### Apache ActiveMQ Artemis Integration
 

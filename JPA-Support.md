@@ -63,6 +63,6 @@ As of the 0.5.0 release, Hammock provides integration for three persistence prov
 
 | Group ID           | Artifact Id       | Description |
 | ------------------ | ----------------- | ----------------- |
-| `ws.ament.hammock` | `jpa-hibernate`   | JPA Support with Hibernate 5.2.4 |
+| `ws.ament.hammock` | `jpa-hibernate`   | JPA Support with Hibernate 5.2.5 |
 | `ws.ament.hammock` | `jpa-openjpa`     | JPA Support with Apache OpenJPA 2.4.1 (JPA 2.0 specification) |
 | `ws.ament.hammock` | `jpa-eclipselink` | JPA Support with EclipseLink 2.6.0 |

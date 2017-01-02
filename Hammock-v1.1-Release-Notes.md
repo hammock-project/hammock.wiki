@@ -22,3 +22,7 @@
 ## Getting Started
 
 To get started, visit [LayingInYourFirstHammock](https://github.com/hammock-project/hammock/wiki/LayingInYourFirstHammock)
+
+## Old Releases
+
+To see old release information, go to [[OldReleases|OldReleases]]

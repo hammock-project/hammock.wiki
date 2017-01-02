@@ -5,10 +5,10 @@ Hammock is made available through Maven Central.  You can add it to your project
     <dependency>
         <groupId>ws.ament.hammock</groupId>
         <artifactId>dist-microprofile</artifactId>
-        <version>0.1.0</version>
+        <version>1.1</version>
     </dependency>
 
-This will give you a basic application structure that will include the necessary dependencies to run Hammock - a Servlet Container ([Undertow](http://undertow.io/)), a JAX-RS runtime ([Apache CXF](http://cxf.apache.org/)), a JSON-B library ([Apache Johnzon](http://johnzon.apache.org/)) and a CDI runtime ([Weld](http://weld.cdi-spec.org)).  If at this point, you just run the main class `ws.ament.hammock.Bootstrap` you'll get a running container.  Now this won't do a whole lot, so let's add our first REST endpoint.
+This will give you a basic application structure that will include the necessary dependencies to run Hammock - a Servlet Container ([Undertow](http://undertow.io/)), a JAX-RS runtime ([Apache CXF](http://cxf.apache.org/)), a JSON-P library ([Apache Johnzon](http://johnzon.apache.org/)) and a CDI runtime ([Weld](http://weld.cdi-spec.org)).  If at this point, you just run the main class `ws.ament.hammock.Bootstrap` you'll get a running container.  Now this won't do a whole lot, so let's add our first REST endpoint.
 
 ```
 @Path("/hello")
@@ -21,7 +21,7 @@ public class HelloWorldEndpoint {
 }
 ```
 
-If you're not familiar with JAX-RS, it might be best to read through the [RestEasy User Guide](http://docs.jboss.org/resteasy/docs/3.0.17.Final/userguide/html/index.html).  This exposes a single REST endpoint available at `/hello` and returns back a simple `Hello, world!` response.  If you now run your application and access `http://localhost:8080/hello` you'll get this out.  Cool!
+If you're not familiar with JAX-RS, it might be best to read through the [RestEasy User Guide](http://docs.jboss.org/resteasy/docs/3.0.19.Final/userguide/html/index.html).  This exposes a single REST endpoint available at `/hello` and returns back a simple `Hello, world!` response.  If you now run your application and access `http://localhost:8080/hello` you'll get this out.  Cool!
 
 ## Packaging your app
 
@@ -61,4 +61,32 @@ The best way to package your app, if you're using maven, is to leverage the shad
 
 You'll now have an executable JAR file, just run `java -jar target/yourapp-hammock.jar` and your service will be available on `http://localhost:8080/hello`
 
-Next, [[Configure your application|ConfiguringYourApp]]
+### Capsules
+
+You can also use Capsule to package your application.  You can add this plugin to your build
+
+```
+<plugin>
+    <groupId>com.github.chrischristo</groupId>
+    <artifactId>capsule-maven-plugin</artifactId>
+    <version>1.4.3</version>
+    <executions>
+        <execution>
+            <goals>
+                <goal>build</goal>
+            </goals>
+            <configuration>
+                <appClass>ws.ament.hammock.Bootstrap</appClass>
+                <type>fat</type>
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
+```
+
+And your build will now leverage Capsule instead of a shaded JAR.  Please however note that:
+
+* You shouldn't use any shaded JARs
+* The package size is actually much larger with Capsule than with Maven Shaded, see also https://github.com/chrisdchristo/capsule-maven-plugin/issues/53
+
+Next, [[Configure your application|ConfiguringYourApp]] or [[Bootstrap your application|BootstrappingApps]]

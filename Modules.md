@@ -12,7 +12,7 @@ There are two Servlet Containers available as of now, Undertow (`ws.ament.hammoc
 
 ## JAX-RS Runtimes
 
-JAX-RS runtimes depend on having a servlet container available.  If none are on the path, they won't be loaded.  There are two JAX-RS runtimes available, RestEasy (`ws.ament.hammock:rest-resteasy`) and CXF (`ws.ament.hammock:rest-cxf`).  Each bring in the required transitive dependencies to operate.
+JAX-RS runtimes depend on having a servlet container available.  If none are on the path, they won't be loaded.  There are three JAX-RS runtimes available, RestEasy (`ws.ament.hammock:rest-resteasy`), Jersey (`ws.ament.hammock:rest-jersey`) and CXF (`ws.ament.hammock:rest-cxf`).  Each bring in the required transitive dependencies to operate.
 
 ## Other Rest Runtimes
 
@@ -53,3 +53,7 @@ As of 1.1, Flyway integration is provided by the `util-flyway` module.  This com
 ### Apache ActiveMQ Artemis Integration
 
 Hammock provides a custom configuration bean for Artemis' CDI client, allowing you to configure the client from any configuration source you have provided.  The artifact is `ws.ament.hammock:messaging-artemis`.  [Click here for full details of Apache ActiveMQ Artemis' Support for CDI](https://github.com/apache/activemq-artemis/blob/master/docs/user-manual/en/cdi-integration.md)
+
+### RabbitMQ Integration
+
+There's a page dedicated to [[RabbitMQ Integration|RabbitMQ-Integration]]

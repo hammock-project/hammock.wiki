@@ -4,4 +4,4 @@ Along with JPA support, Flyway integration is provided by Hammock.  A CDI bean w
 
 Flyway integration is purely based on configuration.  Any `flyway.*` property discovered in your configuration will be applied to the Flyway object.
 
-Flyway integration is provided by the `jpa-core` module.  It will only be activated if you have `flyway-core` on your classpath.  This component provides an injection target for `@Inject Flyway flyway`
+As of 1.1, Flyway integration is provided by the `util-flyway` module.  This component provides an injection target for `@Inject Flyway flyway`

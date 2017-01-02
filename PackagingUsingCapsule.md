@@ -7,15 +7,16 @@ Capsule based packaging works as well.  You can add this plugin to your build
     <groupId>com.github.chrischristo</groupId>
     <artifactId>capsule-maven-plugin</artifactId>
     <version>1.4.3</version>
-    <configuration>
-        <appClass>ws.ament.hammock.Bootstrap</appClass>
-    </configuration>
     <executions>
         <execution>
             <goals>
                 <goal>build</goal>
             </goals>
-       </execution>
+            <configuration>
+                <appClass>ws.ament.hammock.Bootstrap</appClass>
+                <type>fat</type>
+            </configuration>
+        </execution>
     </executions>
 </plugin>
 ```

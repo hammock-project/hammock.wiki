@@ -39,3 +39,7 @@ By providing an `@Alternative` to `RabbitMQConfiguration`, you can override the 
     private NioParams nioParams;
     private SSLContext sslContext;
 ```
+
+## Metrics Integration
+
+Since RabbitMQ's Java Client supports Metrics, if the metrics runtime is found on the classpath then the `StandardMetricsCollector` will be used instead of the `NoOpMetricsCollector`

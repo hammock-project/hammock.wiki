@@ -45,9 +45,6 @@ The best way to package your app, if you're using maven, is to leverage the shad
                 <shadedClassifierName>hammock</shadedClassifierName>
                 <transformers>
                     <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
-                    <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                        <mainClass>ws.ament.hammock.Bootstrap</mainClass>
-                    </transformer>
                     <!-- this next block only needed for CXF -->
                     <transformer implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
                         <resource>META-INF/cxf/bus-extensions.txt</resource>

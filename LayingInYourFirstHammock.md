@@ -87,9 +87,6 @@ You can also use Capsule to package your application.  You can add this plugin t
 </plugin>
 ```
 
-And your build will now leverage Capsule instead of a shaded JAR.  Please however note that:
-
-* You shouldn't use any shaded JARs
-* The package size is actually much larger with Capsule than with Maven Shaded, see also https://github.com/chrisdchristo/capsule-maven-plugin/issues/53
+And your build will now leverage Capsule instead of a shaded JAR.
 
 Next, [[Configure your application|ConfiguringYourApp]] or [[Bootstrap your application|BootstrappingApps]]

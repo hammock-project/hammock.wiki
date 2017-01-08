@@ -70,7 +70,7 @@ You can also use Capsule to package your application.  You can add this plugin t
 
 ```
 <plugin>
-    <groupId>com.github.chrischristo</groupId>
+    <groupId>com.github.chrisdchristo</groupId>
     <artifactId>capsule-maven-plugin</artifactId>
     <version>1.4.3</version>
     <executions>

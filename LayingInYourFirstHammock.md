@@ -52,6 +52,9 @@ The best way to package your app, if you're using maven, is to leverage the shad
                     <transformer implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
                         <resource>META-INF/cxf/bus-extensions.txt</resource>
                     </transformer>
+                    <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                        <mainClass>ws.ament.hammock.Bootstrap</mainClass>
+                    </transformer>
                 </transformers>
             </configuration>
         </execution>

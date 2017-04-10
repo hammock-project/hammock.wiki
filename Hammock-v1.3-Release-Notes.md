@@ -7,7 +7,7 @@
 ## Major changes
 * JBoss Weld 3 is now the default CDI runtime when you pull in `dist-microprofile`.  Hammock is still based on CDI 1.2 APIs, but end users can make use of the improved features in CDI 2.0. ([#83](https://github.com/hammock-project/hammock/issues/83))
 * WebServer bootstrap is once again fixed in the `AfterDeploymentValidation` phase. ([#82](https://github.com/hammock-project/hammock/issues/82))
-* Logging support is much better starting in this release.  Log4j2 is used as a logging aggregator, and bringing in Hammock Core also brings in the Log4j2 libraries, including JUL logging and SLF4J integration.  As long as you use Hammock to Bootstrap your application, all log messages will be fed into Log4j2.
+* Logging support is much better starting in this release.  Log4j2 is used as a logging aggregator, and bringing in Hammock Core also brings in the Log4j2 libraries, including JUL logging and SLF4J integration.  As long as you use Hammock to Bootstrap your application, all log messages will be fed into Log4j2. ([#85](https://github.com/hammock-project/hammock/issues/85))
 
 ## Backwards Compatibility issues
 * No major changes, however various libraries were upgrade to major versions.

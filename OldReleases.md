@@ -1,5 +1,7 @@
 # Older Releases
 
+[Full list of releases can be found here](https://github.com/hammock-project/hammock/releases)
+
 ## Hammock 1.1 Release Notes
 
 ### Major changes

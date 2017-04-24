@@ -3,7 +3,7 @@
 Hammock provides an Arquillian extension, starting from the 0.2.0 release, that helps with your integration testing.  You should obviously use your integration tests appropriately, following your own testing pyramid, but when it makes sense to use Arquillian and Hammock together, you can use the Hammock Arquillian Extension.
 
 First, add the dependency:
-```
+```xml
 <dependency>
     <groupId>ws.ament.hammock</groupId>
     <artifactId>test-arquillian</artifactId>
@@ -19,7 +19,7 @@ This will do two things for you:
 
 This means your archive for testing can be focused on only your needs, and can be as simple as (taken from the Microprofile canonical):
 
-```
+```java
 @Deployment
 public static JavaArchive archive() {
     return ShrinkWrap.create(JavaArchive.class).addClasses(RestApplication.class, 
@@ -32,7 +32,7 @@ public static JavaArchive archive() {
 Starting with the 0.4.0 release, an annotation has been added for tests using Arquillian, `@EnableRandomWebServerPort`.  When this is found, Hammock will launch the webserver on a random port.  You can still access the port two different ways - using Arquillian to inject the URI as a resource or injecting the property.  The annotation is added at the class level.
 
 Here's an example of using URI injection with RestAssured.
-```
+```java
 @RunWith(Arquillian.class)
 @EnableRandomWebServerPort
 public class RestTest {

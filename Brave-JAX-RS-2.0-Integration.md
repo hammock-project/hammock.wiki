@@ -19,3 +19,35 @@ You can use producers for both.
 ## Compatibility
 
 The integration assumes you can leverage a JAX-RS implementation that supports looking up `Feature` implementations as CDI beans.  The default implementation is `ws.ament.hammock.brave.SimpleExtension` if you need to manually register it.
+
+## Example Integration
+
+This is a simple integration that registers a log call for each span invocation.
+
+```java
+@ApplicationScoped
+public class BraveProducers {
+    @Produces
+    @Singleton
+    public Brave createBrave(Reporter<Span> reporter) {
+        return new Brave.Builder().reporter(reporter).build();
+    }
+
+    @Produces
+    @Singleton
+    public SpanNameProvider createSpanNameProvider() {
+        return h -> h.getUri().getPath();
+    }
+}
+```
+
+```java
+@ApplicationScoped
+public class LoggingReporter implements Reporter<Span> {
+    private final Logger logger = LogManager.getLogger(LoggingReporter.class);
+    @Override
+    public void report(Span span) {
+        logger.info("Received request on span " + span.name + " request id "+span.idString());
+    }
+}
+```

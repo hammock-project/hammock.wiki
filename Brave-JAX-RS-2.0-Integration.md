@@ -2,7 +2,7 @@
 
 Brave Integration is provided in a separate module.  There's actually no core Hammock dependencies, so you could just use the JAR in your standard application without bringing in the rest of Hammock.
 
-```
+```xml
 <dependency>
     <groupId>ws.ament.hammock</groupId>
     <artifactId>util-brave</artifactId>

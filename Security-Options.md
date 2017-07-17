@@ -39,3 +39,25 @@ To add to your application use
         <version>${hammock.version}</version>
     </dependency>
 ```
+
+## Keycloak Integration
+
+You can integrate a Hammock application with Keycloak.  It assumes that your backend is using JAX-RS (only tested so far with RestEasy).  Any request that includes an `Authorization` header with `Bearer` will be treated as a JWT and authenticated against Keycloak.  
+
+### Single Realm
+
+If you're using a single realm, you can provide all configuration options that would go into `AdapterConfig` as properties.  They would be prefixed with `keycloak`, as an example:
+
+```
+keycloak.auth-server-url=http://localhost:8080/auth/
+keycloak.realm=master
+keycloak.resource=test-client
+keycloak.public-client=true
+keycloak.ssl-required=external
+```
+
+You can also set `keycloak.config.file` to point to a `keycloak.json` file with your configuration.
+
+### Multiple Realms
+
+`KeycloakConfiguration` implements `KeycloakConfigResolver` so if you need to use multiple realms on a per request basis, using Keycloak's native functionality, you can do that by creating an alternative implementation of `KeycloakConfigResolver`.

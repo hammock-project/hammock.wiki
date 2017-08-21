@@ -10,7 +10,7 @@ Welcome to the hammock wiki!
 
 ## Latest Release
 
-The [latest release is 1.2](https://github.com/hammock-project/hammock/wiki/Hammock-v1.2-Release-Notes)
+The [latest release is 1.5](https://github.com/hammock-project/hammock/releases/tag/hammock-1.5)
 
 ## Alpha Releases
 [v0.0.3](http://search.maven.org/#search%7Cga%7C1%7Cws.ament.hammock)

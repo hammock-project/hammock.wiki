@@ -6,7 +6,7 @@ Brave Integration is provided in a separate module.  There's actually no core Ha
 <dependency>
     <groupId>ws.ament.hammock</groupId>
     <artifactId>util-brave</artifactId>
-    <version>1.3</version>
+    <version>${hammock.version}</version>
 </dependency>
 ```
 

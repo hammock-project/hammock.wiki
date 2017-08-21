@@ -5,7 +5,7 @@ Hammock is made available through Maven Central.  You can add it to your project
     <dependency>
         <groupId>ws.ament.hammock</groupId>
         <artifactId>dist-microprofile</artifactId>
-        <version>1.2</version>
+        <version>${hammock.version}</version>
     </dependency>
 
 This will give you a basic application structure that will include the necessary dependencies to run Hammock - a Servlet Container ([Undertow](http://undertow.io/)), a JAX-RS runtime ([Apache CXF](http://cxf.apache.org/)), a JSON-P library ([Apache Johnzon](http://johnzon.apache.org/)) and a CDI runtime ([Weld](http://weld.cdi-spec.org)).  If at this point, you just run the main class `ws.ament.hammock.Bootstrap` you'll get a running container.  Now this won't do a whole lot, so let's add our first REST endpoint.

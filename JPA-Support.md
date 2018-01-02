@@ -57,7 +57,7 @@ public class PUConfiguration {
 }
 ```
 
-This is copied from https://github.com/hammock-project/hammock/blob/master/jpa-hibernate/src/test/java/ws/ament/hammock/jpa/hibernate/PUConfiguration.java .  The name here will override the default `__default` persistence unit and replace the injection points with this one.  You'll also note that this requires building the datasource definition as well (if you can't inject it via name).  If you want to replace the built in support for HikariCP, you can use this approach as well since the `PersistenceUnitBuilder` only requires a `DataSource` and not a `HammockDataSource`.
+This is copied from [PUConfiguration](https://github.com/hammock-project/hammock/blob/master/jpa-hibernate/src/test/java/ws/ament/hammock/jpa/hibernate/PUConfiguration.java).  The name here will override the default `__default` persistence unit and replace the injection points with this one.  You'll also note that this requires building the datasource definition as well (if you can't inject it via name).  If you want to replace the built in support for HikariCP, you can use this approach as well since the `PersistenceUnitBuilder` only requires a `DataSource` and not a `HammockDataSource`.
 
 ## Injection via `@PersistenceContext` and `@PersistenceUnit`
 

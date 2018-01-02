@@ -37,9 +37,31 @@ Hammock by default creates a default persistence unit for your app, and unless y
 
 The name of the default persistence unit can be changed using `hammock.default.persistence.unit.name`.  This affects all properties as well.
 
+### Overriding the Default Persistence Unit
+
+Most of the configuration of the default persistence unit can be done via configuration and with sensible defaults.  However, there are some cases where you just need to have a representation of the XML file available, but in Java code.  This gives you finer grained control over the definition of your JPA runtime.  You can create a custom `Producer` method that creates a `PersistenceUnitInfo` bean for you
+
+```java
+@ApplicationScoped
+public class PUConfiguration {
+    @Produces
+    @Database("__default")
+    public PersistenceUnitInfo createPU(PersistenceUnitBuilder builder, DataSourceDefinitionBuilder dataSourceDefinitionBuilder) {
+        DataSourceDefinition dataSourceDefinition = dataSourceDefinitionBuilder.url("jdbc:h2:mem:another").build();
+        return builder.withDataSource(dataSourceDefinition.getDataSource())
+                .withProperty("javax.persistence.schema-generation.database.action", "drop-and-create")
+                .withName("__default")
+                .withClasses(Employee.class.getName())
+                .build();
+    }
+}
+```
+
+This is copied from https://github.com/hammock-project/hammock/blob/master/jpa-hibernate/src/test/java/ws/ament/hammock/jpa/hibernate/PUConfiguration.java .  The name here will override the default `__default` persistence unit and replace the injection points with this one.  You'll also note that this requires building the datasource definition as well (if you can't inject it via name).  If you want to replace the built in support for HikariCP, you can use this approach as well since the `PersistenceUnitBuilder` only requires a `DataSource` and not a `HammockDataSource`.
+
 ## Injection via `@PersistenceContext` and `@PersistenceUnit`
 
-Injection of `EntityManager` and `EntityManagerFactory` via `@PersitenceContext` and `@PersistenceUnit` is available as a Weld specific extension that injects these components into any CDI managed bean.  These objects can only be read from `persistence.xml` and will be mapped using the values specified in there only.  DataSource integration is not available for these injection points.
+Injection of `EntityManager` and `EntityManagerFactory` via `@PersitenceContext` and `@PersistenceUnit` is available as a Weld specific extension that injects these components into any CDI managed bean.  These objects can only be read from `persistence.xml` and will be mapped using the values specified in there only.  DataSource integration is not available for these injection points.  *This is not a recommended approach*
 
 ## Creating custom Persistence Units
 
